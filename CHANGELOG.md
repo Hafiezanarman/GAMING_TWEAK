@@ -3,12 +3,31 @@
 All notable changes to GAMING TWEAK are documented here.
 The format follows Keep a Changelog, and versions use Semantic Versioning.
 
+## [1.0.3] - 2026-12-10
+
+### Added
+
+- Real device strip under the banner: brand/model, Android release, chipset,
+  usable RAM, ABI, and kernel tooltip read from system properties.
+- Footer live indicator showing the last successful refresh time.
+- Dashboard sections (Live overview, Controls, Games & logs) keep the growing
+  WebUI organised on phones and tablets.
+
+### Changed
+
+- Card headers now have a divider and the status tiles use a deeper surface,
+  so labels and long values are readable over the glass background.
+- `action.sh json` also reports `device_brand`, `device_model`, `android`,
+  `sdk`, `soc`, `ram`, `kernel`, and `abi` for the device strip.
+
 ## [1.0.2] - 2026-12-10
 
 ### Added
 
 - YouTube button in the WebUI title bar linking to
   [`@CJ7xGAM1NG`](https://www.youtube.com/@CJ7xGAM1NG).
+- `DAEMON RUNNING` / `DAEMON STOPPED` pill in the Status card, backed by the
+  live watcher PID from `action.sh json`.
 
 ### Fixed
 

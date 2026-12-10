@@ -1,7 +1,7 @@
 # GAMING TWEAK
 
 **Author:** CJ7xGAMING
-**Version:** v1.0.2 (versionCode 102)
+**Version:** v1.0.3 (versionCode 103)
 **Module ID:** `gaming_tweak`
 **License:** GPL-3.0
 **Architecture:** ARM64
@@ -72,7 +72,7 @@ All vendor-specific interfaces are optional. Missing interfaces are reported as
 
 ### Magisk / KernelSU / APatch app
 
-1. Install the ZIP: `GAMING_TWEAK-v1.0.2.zip`.
+1. Install the ZIP: `GAMING_TWEAK-v1.0.3.zip`.
 2. Reboot.
 3. Verify:
 
@@ -174,8 +174,9 @@ controls stay disabled because there is no root bridge.
 
 | Panel | Data |
 | --- | --- |
+| Device strip | Real brand/model, Android version, chipset, usable RAM, ABI, and kernel tooltip, read from system properties. |
 | Thermal ring | Effective surface/junction temperature, thermal class, warning/hot/critical thresholds. |
-| Status | Module state (active, disabled, safe mode), current profile, watcher PID, active game, session duration, backup count, last session file. |
+| Status | Module state (active, disabled, safe mode), daemon running/stopped badge, current profile, watcher PID, active game, session duration, backup count, last session file. |
 | Profile | Auto, Balanced, Gaming, and Battery, applied through `action.sh profile`. |
 | Quick actions | Start, stop, restart, doctor, logs, backups, restore, enable, disable. |
 | Game list | Add, select, and remove package names or glob patterns through `action.sh games`. **Add app** opens a searchable picker of installed user apps. |
@@ -495,7 +496,7 @@ From the project directory:
 
 ```sh
 cd GAMING_TWEAK
-zip -r ../GAMING_TWEAK-v1.0.2.zip . \
+zip -r ../GAMING_TWEAK-v1.0.3.zip . \
   -x '*.zip' -x '.git/*'
 ```
 
@@ -553,9 +554,9 @@ The published `update.json` has this shape:
 
 ```json
 {
-  "version": "1.0.2",
-  "versionCode": 102,
-  "zipUrl": "https://github.com/Hafiezanarman/GAMING_TWEAK/releases/download/v1.0.2/GAMING_TWEAK-v1.0.2.zip",
+  "version": "1.0.3",
+  "versionCode": 103,
+  "zipUrl": "https://github.com/Hafiezanarman/GAMING_TWEAK/releases/download/v1.0.3/GAMING_TWEAK-v1.0.3.zip",
   "changelog": "https://raw.githubusercontent.com/Hafiezanarman/GAMING_TWEAK/main/CHANGELOG.md"
 }
 ```
