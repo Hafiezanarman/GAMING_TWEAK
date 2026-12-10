@@ -1,7 +1,7 @@
 # GAMING TWEAK
 
 **Author:** CJ7xGAMING
-**Version:** v1.0.0 (versionCode 100)
+**Version:** v1.0.1 (versionCode 101)
 **Module ID:** `gaming_tweak`
 **License:** GPL-3.0
 **Architecture:** ARM64
@@ -72,7 +72,7 @@ All vendor-specific interfaces are optional. Missing interfaces are reported as
 
 ### Magisk / KernelSU / APatch app
 
-1. Install the ZIP: `GAMING_TWEAK-v1.0.0.zip`.
+1. Install the ZIP: `GAMING_TWEAK-v1.0.1.zip`.
 2. Reboot.
 3. Verify:
 
@@ -154,7 +154,8 @@ webroot/
 |-- index.html
 |-- style.css
 |-- app.js
-`-- banner.png
+`-- assets/
+    `-- banner.png
 ```
 
 The banner is displayed in a glass frame under the title bar. It is a local
@@ -183,8 +184,13 @@ controls stay disabled because there is no root bridge.
   `ksu.exec` bridge. That command emits one line of JSON built from state
   files, config, thermal zones, and the game list. It does not run full
   hardware detection, so polling stays cheap.
-- The page refreshes every 10 seconds while visible and pauses when the
-  WebView is in the background.
+- The page refreshes every 10 seconds while visible, pauses when the WebView
+  is in the background, and skips a refresh while you are scrolling so the
+  list does not hitch. Only the values that changed are redrawn.
+- If a refresh fails, the dashboard keeps the last good values and shows a
+  notice with a **Retry** button instead of going blank. The loader accepts
+  the different `ksu.exec` callback shapes used by KernelSU, APatch, and
+  standalone WebUI hosts.
 - **Add app** asks the manager for installed user apps through `ksu.pm()` so it
   can show app labels. If that API is unavailable, it falls back to
   `pm list packages -3` and shows package names. Apps already in the list, or
@@ -486,7 +492,7 @@ From the project directory:
 
 ```sh
 cd GAMING_TWEAK
-zip -r ../GAMING_TWEAK-v1.0.0.zip . \
+zip -r ../GAMING_TWEAK-v1.0.1.zip . \
   -x '*.zip' -x '.git/*'
 ```
 
@@ -544,9 +550,9 @@ The published `update.json` has this shape:
 
 ```json
 {
-  "version": "1.0.0",
-  "versionCode": 100,
-  "zipUrl": "https://github.com/Hafiezanarman/GAMING_TWEAK/releases/download/v1.0.0/GAMING_TWEAK-v1.0.0.zip",
+  "version": "1.0.1",
+  "versionCode": 101,
+  "zipUrl": "https://github.com/Hafiezanarman/GAMING_TWEAK/releases/download/v1.0.1/GAMING_TWEAK-v1.0.1.zip",
   "changelog": "https://raw.githubusercontent.com/Hafiezanarman/GAMING_TWEAK/main/CHANGELOG.md"
 }
 ```

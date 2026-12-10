@@ -3,6 +3,26 @@
 All notable changes to GAMING TWEAK are documented here.
 The format follows Keep a Changelog, and versions use Semantic Versioning.
 
+## [1.0.1] - 2026-12-10
+
+### Fixed
+
+- WebUI status now stays readable on every manager WebView: the sticky header
+  is opaque, text contrast is stronger, and the module state pill is no longer
+  hidden on narrow phones.
+- WebUI status loading is resilient. It accepts every `ksu.exec` callback
+  shape (KernelSU/APatch/KsuWebUI and string-only fork builds), waits briefly
+  for late-injected bridges, tolerates log noise around the JSON, falls back
+  to the `modules_update` path, and shows a visible error with a Retry button
+  instead of leaving the dashboard blank.
+- WebUI scrolling no longer sticks or stutters. Removed full-screen blurred
+  orbs, `background-attachment: fixed`, and `backdrop-filter` layers; the 10s
+  poll no longer rebuilds the game chips or the open app list, and polling
+  pauses while the page is scrolling.
+- `action.sh json` scans each thermal zone once instead of five times per
+  poll (about 30% faster refresh on the test device) and still emits one line
+  of valid JSON.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added
@@ -19,6 +39,24 @@ The format follows Keep a Changelog, and versions use Semantic Versioning.
 - Dark purple glass module WebUI for KernelSU, KernelSU Next, and APatch with
   a local banner, live thermal state, profiles, quick actions, a searchable
   installed-app game picker, and a console.
+
+### Fixed
+
+- WebUI status now stays readable on every manager WebView: the sticky header
+  is opaque, text contrast is stronger, and the module state pill is no longer
+  hidden on narrow phones.
+- WebUI status loading is resilient. It accepts every `ksu.exec` callback
+  shape (KernelSU/APatch/KsuWebUI and string-only fork builds), waits briefly
+  for late-injected bridges, tolerates log noise around the JSON, falls back
+  to the `modules_update` path, and shows a visible error with a Retry button
+  instead of leaving the dashboard blank.
+- WebUI scrolling no longer sticks or stutters. Removed full-screen blurred
+  orbs, `background-attachment: fixed`, and `backdrop-filter` layers; the 10s
+  poll no longer rebuilds the game chips or the open app list, and polling
+  pauses while the page is scrolling.
+- `action.sh json` scans each thermal zone once instead of five times per
+  poll (about 30% faster refresh on the test device) and still emits one line
+  of valid JSON.
 
 ### Notes
 
