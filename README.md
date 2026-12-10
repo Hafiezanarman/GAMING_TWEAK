@@ -1,7 +1,7 @@
 # GAMING TWEAK
 
 **Author:** CJ7xGAMING
-**Version:** v1.0.1 (versionCode 101)
+**Version:** v1.0.2 (versionCode 102)
 **Module ID:** `gaming_tweak`
 **License:** GPL-3.0
 **Architecture:** ARM64
@@ -72,7 +72,7 @@ All vendor-specific interfaces are optional. Missing interfaces are reported as
 
 ### Magisk / KernelSU / APatch app
 
-1. Install the ZIP: `GAMING_TWEAK-v1.0.1.zip`.
+1. Install the ZIP: `GAMING_TWEAK-v1.0.2.zip`.
 2. Reboot.
 3. Verify:
 
@@ -159,7 +159,10 @@ webroot/
 ```
 
 The banner is displayed in a glass frame under the title bar. It is a local
-asset; the page still loads no remote content.
+asset; the page still loads no remote content. The title bar also has a
+YouTube button linking to
+[`@CJ7xGAM1NG`](https://www.youtube.com/@CJ7xGAM1NG); it opens the channel
+when tapped and is the only outbound link in the page.
 
 KernelSU, KernelSU Next, and APatch managers detect `webroot/index.html` and
 show an **Open** / WebUI button on the module card. Magisk has no WebUI bridge,
@@ -492,7 +495,7 @@ From the project directory:
 
 ```sh
 cd GAMING_TWEAK
-zip -r ../GAMING_TWEAK-v1.0.1.zip . \
+zip -r ../GAMING_TWEAK-v1.0.2.zip . \
   -x '*.zip' -x '.git/*'
 ```
 
@@ -550,9 +553,9 @@ The published `update.json` has this shape:
 
 ```json
 {
-  "version": "1.0.1",
-  "versionCode": 101,
-  "zipUrl": "https://github.com/Hafiezanarman/GAMING_TWEAK/releases/download/v1.0.1/GAMING_TWEAK-v1.0.1.zip",
+  "version": "1.0.2",
+  "versionCode": 102,
+  "zipUrl": "https://github.com/Hafiezanarman/GAMING_TWEAK/releases/download/v1.0.2/GAMING_TWEAK-v1.0.2.zip",
   "changelog": "https://raw.githubusercontent.com/Hafiezanarman/GAMING_TWEAK/main/CHANGELOG.md"
 }
 ```

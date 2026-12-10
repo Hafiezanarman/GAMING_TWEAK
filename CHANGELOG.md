@@ -3,6 +3,20 @@
 All notable changes to GAMING TWEAK are documented here.
 The format follows Keep a Changelog, and versions use Semantic Versioning.
 
+## [1.0.2] - 2026-12-10
+
+### Added
+
+- YouTube button in the WebUI title bar linking to
+  [`@CJ7xGAM1NG`](https://www.youtube.com/@CJ7xGAM1NG).
+
+### Fixed
+
+- Status values (`Active game`, `Session`, `Backups`, `Last session`) are
+  brighter and wrap cleanly, so long package names and session filenames stay
+  readable on narrow WebViews.
+- WebUI status contrast and ellipsis handling for long values.
+
 ## [1.0.1] - 2026-12-10
 
 ### Fixed
